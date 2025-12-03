@@ -1,0 +1,352 @@
+DEMO1
+-----
+package pkg1;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class demo1 {
+
+	public static void main(String[] args) throws InterruptedException
+	{
+		
+		WebDriver driver=new ChromeDriver(); //create method for call site
+		
+		//driver.get("https://www.flipkart.com/");  // going for link
+		driver.get("https://www.amazon.in/deals?ref_=nav_cs_gb&bubble-id=deals-collection-mobiles");  // going for link
+		Thread.sleep(3000);  // wait for 3000 millisecond i.e 3 second
+		
+		driver.manage().window().maximize(); //maximize window
+	    Thread.sleep(2000);     // wait for 2000 millisecond i.e 2 second
+	     
+	    driver.manage().window().minimize();  //minimize window
+	    Thread.sleep(2000);    // wait for 2000 millisecond i.e 2 second
+	     
+	    driver.manage().window().maximize();  //maximize window
+	    Thread.sleep(4000);   // wait for 4000 millisecond i.e 4 second
+		
+		driver.quit();       //quit all get function window programs.
+		
+		System.out.println("Program Executed successfully"); // console shows
+
+
+	}
+
+}
+
+======
+DEMO2
+------
+package pkg1;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class demo2 {
+
+	public static void main(String[] args) throws InterruptedException
+	{
+		
+		WebDriver driver=new ChromeDriver();
+		
+		driver.get("https://www.flipkart.com/");
+	   
+		driver.manage().window().maximize();
+		
+		Thread.sleep(2000);
+		
+		driver.navigate().to("https://www.facebook.com/");  //navigate the window or url
+		    
+		Thread.sleep(2000);
+		    
+		driver.navigate().back();  // going before url or window
+		
+		Thread.sleep(2000);
+		    
+		driver.navigate().forward();  // going forward url or window
+		    
+		Thread.sleep(2000);
+		    
+		driver.navigate().refresh();  //refresh current window
+		    
+		Thread.sleep(2000);
+		 
+		String title=driver.getTitle();  //get title of window
+		System.out.println("Title is:" + title);  //Title is:Facebook – log in or sign up  
+			  
+		String url=driver.getCurrentUrl(); // get current url
+	    System.out.println("Current url is:" + url);  	//Current url is:https://www.facebook.com/		  
+			  
+	    Thread.sleep(2000);
+			  
+	    //getpagesource   return the page source		  
+	    // System.out.println("{Page source is:"  + driver.getPageSource());
+			  
+		//getwindow handle : Return ID of current window
+		String str=driver.getWindowHandle();
+		System.out.println("Current ID of the window:" + str);
+			  
+		//getwindowhandles : Return ID of the multiple browser window
+		//driver.getWindowHandles();
+		System.out.println("ID's are:"   + driver.getWindowHandles());
+		Thread.sleep(2000);
+			  
+			  
+	//  driver.close();  //close current window
+		driver.quit();   //quit all get function window programs.
+		System.out.println("Program Executed successfully");
+		
+	}
+
+}
+
+======
+DEMO3
+------
+package pkg1;
+
+import org.openqa.selenium.Point;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class demo3 {
+
+	public static void main(String[] args) throws InterruptedException
+	{
+		
+		WebDriver driver=new ChromeDriver();
+		
+		 driver.get("https://www.flipkart.com/");  //going for link
+        Thread.sleep(1000);   // wait for 1000 millisecond i.e 1 second
+        
+       Point p=new Point(100,200);  //create pont X & Y axis
+                          // locate starting point horizontal for x-ais 
+                          //  vertical for Y-axis.
+                          // space is generated from 100 pixel horizontal
+                          // & 200 pixel vertical from origin.
+       driver.manage().window().setPosition(p); //set position of X & Y points.
+       
+       Thread.sleep(3000);  // wait for 3000 millisecond i.e 3 second
+		
+
+	   //driver.quit();  //quit all get function window programs.
+      System.out.println("Program Executed successfully");
+	
+
+	}
+
+}
+
+======
+DEMO4
+------
+package pkg1;
+
+import org.openqa.selenium.Dimension;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class demo4 {
+
+	public static void main(String[] args) throws InterruptedException
+	{
+		WebDriver driver=new ChromeDriver();
+		
+		 driver.get("https://www.flipkart.com/");
+        Thread.sleep(1000);
+        
+       Dimension d=new Dimension(800,600);   // create dimensions of window like, 
+                                             // horizontal for length & vertical for height
+       driver.manage().window().setSize(d);  // set size of windows
+
+       Thread.sleep(2000);
+		
+	   driver.quit();
+      System.out.println("Program Executed successfully");
+		
+	}
+
+}
+
+======
+DEMO5
+------
+package pkg1;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class demo5 {
+
+	public static void main(String[] args) throws InterruptedException {
+		
+		WebDriver driver=new ChromeDriver();
+		driver.get("https://www.google.com/");
+		Thread.sleep(2000);
+		
+		driver.manage().window().maximize();
+		Thread.sleep(3000);
+		
+		//1.tagName()
+	//	driver.findElement(By.tagName("a")).click();
+	//	Thread.sleep(2000);
+		//OR
+		WebElement abc=driver.findElement(By.tagName("a"));
+		abc.click();
+		Thread.sleep(2000);
+		
+		//2.id()
+		driver.navigate().to("https://www.facebook.com/");
+		Thread.sleep(2000);
+	//	driver.findElement(By.id("email")).sendKeys("a123@gmail.com");
+	//	Thread.sleep(2000);
+		//OR
+		WebElement asd=driver.findElement(By.id("email"));
+		Thread.sleep(2000);
+		asd.sendKeys("a123@gmail.com");
+		Thread.sleep(2000);
+				
+		//3.name()
+		driver.navigate().to("https://www.facebook.com/");
+		WebElement zxc=driver.findElement(By.id("email"));
+		zxc.sendKeys("abc@gmail.com");
+		Thread.sleep(2000);
+
+		//4.className()
+		driver.get("https://www.google.com/");
+		driver.findElement(By.className("gb_Z")).click();
+		Thread.sleep(2000);
+		
+		//5.linkText()
+		driver.get("https://www.google.com/");
+		driver.findElement(By.linkText("Images")).click();
+		Thread.sleep(2000);
+		
+		//6.partialLinkText()
+		driver.get("https://www.google.com/");
+		driver.findElement(By.partialLinkText("Gm")).click();
+
+                //AFTER ADDING X-path types
+		
+		//7.xpath
+		  //Note: Syntax:- driver.findElement(By.xpath(" ")).action (what you want like .click, .sendKeys)
+		     //1) First Inspect the page
+		     //2) press ctrl+f for search like,eg.By.xpath("//input[@name='mobile") in between
+		     //3) Every X-path type syntax is same only change in bracket code situation wise (" ")
+		
+		   //a) x-path by attribute
+		   //b) x-path by text
+		   //c) x-path by contains
+		   //d) x-path by index
+		   //e) Absolute X-path
+		   //f) Relative X-path
+		
+		//a) x-path by attribute
+		    //change syntax is ("//tagName[@attribute='attribute']")
+		driver.get("https://www.tutorialspoint.com/selenium/practice/selenium_automation_practice.php");
+		driver.findElement(By.xpath("//input[@id='name']")).sendKeys("Santosh");
+		
+		//b) x-path by text
+		//change syntax is ("//tagName[text()='textName']")
+		driver.findElement(By.xpath("//label[text()='Hobbies:']")).click();
+		
+		//c) x-path by contains
+		//change syntax is ("//tagName[contains(text(),'textName')]")
+		driver.findElement(By.xpath("//label[contains(text(),'ob')]")).click();
+		
+		//d) x-path by index
+		//change syntax is ("//tagName[@attribute_name='attribute_value'][index]")
+		driver.findElement(By.xpath("(//button[@type='button'])[4]")).click();
+		
+		//e) Absolute X-path
+		//Syntax- " "--> In between after inspect page highlight the code using inspect element arrow
+		      // This highlighted code-->Right click--->COPY--->Copy Full X-path & paste in (" ") in between.
+		driver.findElement(By.xpath("/html/body/main/div/div/div[2]/form/div[6]/div/input")).sendKeys("Subj-9456");
+		
+		  //Note: Absolute converts Relative for that u select last 3-4 parent class pathlink & single slash/ converts to                                                                                                                 double slash//
+		driver.findElement(By.xpath("//form//div[6]//div//input")).sendKeys("Ram@123");
+		
+		//f) Relative X-path
+		//Syntax- " "--> In between after inspect page highlight the code using inspect element arrow
+	      // This highlighted code-->Right click--->COPY--->Copy XPath & paste in (" ") in between.
+		driver.findElement(By.xpath("//*[@id=\"mobile\"]")).sendKeys("98765432");
+		
+	
+		//8.cssSelector
+		  //NOTE:- ("syntax") search of webelements on DOM using search for ctrl+f
+		           //After adding cssSelector
+		//(1)tag id:
+		    //Syntax: ("tag_name#id")
+		
+		//(2)tag class:
+		    // Syntax: ("tag.class_name")
+		
+		//(3)tag attribute:
+		    // Syntax: ("tag[attribute="value"]")
+		
+		//(4)tag class attribute :
+		    //  Syntax: ("tag.class_name[attribute="value"]")
+
+		//(1)tag id
+		//Syntax: tag_name#id
+		driver.get("https://demo.nopcommerce.com/");
+		driver.manage().window().maximize();
+		driver.findElement(By.cssSelector("input#small-searchterms")).sendKeys("samsung");
+		
+		//(2)tag class
+		//Syntax: tag.class_name
+		driver.findElement(By.cssSelector("a.ico-register")).click();
+		
+		//(3)tag attribute:
+	    //Syntax: tag[attribute="value"]
+		driver.navigate().to("https://aws.amazon.com/");
+		Thread.sleep(3000);
+		driver.findElement(By.cssSelector("span[class=\"rggn_2788faca\"]")).click();
+		Thread.sleep(3000);
+		
+		//(4)tag class attribute :
+	    //Syntax: ("tag.class_name[attribute="value"]")
+		driver.findElement(By.cssSelector("div.rggn_c623175b[class=rggn_c623175b]")).click();		
+		
+		Thread.sleep(3000);
+		driver.quit();
+		
+		System.out.println("done");
+		}
+
+}
+
+======
+DEMO6
+------
+package pkg1;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class demo6 {
+
+	public static void main(String[] args) throws InterruptedException
+	{
+		//GoogleSearch
+		WebDriver driver=new ChromeDriver();
+		
+        driver.get("https://www.google.com/");
+	   
+		driver.manage().window().maximize();
+	    Thread.sleep(3000); 
+	    
+	    
+	    driver.findElement(By.xpath("//textarea[@class='gLFyf']")).sendKeys("Rose");
+	 //   driver.findElement(By.xpath("//textarea[@class='gLFyf']")).sendKeys("Rose");
+	    driver.findElement(By.xpath("(//input[@class='gNO89b'])[2]")).click();
+	    System.out.println("done");
+	}
+
+}
+
+======
